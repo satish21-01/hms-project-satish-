@@ -1,12 +1,16 @@
-
 server:
   port: 8761
 
 spring:
   application:
-    name: SERVICE-REGISTRY
+    name: EUREKA-SERVER
 
 eureka:
   client:
     register-with-eureka: false
     fetch-registry: false
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/   # ADD THIS
+
+  instance:
+    prefer-ip-address: true   #  ADD THIS

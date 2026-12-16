@@ -1,3 +1,4 @@
+
 package com.hms.user.security;
 
 import io.jsonwebtoken.*;
@@ -5,6 +6,7 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
 import java.util.List;
@@ -19,23 +21,31 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private long expiration;
 
-    // 🔥 FIXED (NO Base64)
+    // SIGNING KEY
     private Key getSigningKey() {
-        return Keys.hmacShaKeyFor("my-super-secret-key-for-hms-project-123456".getBytes());
+        return Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
+        );
     }
 
-    // ✅ TOKEN GENERATE
-    public String generateToken(String email, Set<String> roles) {
+    // TOKEN GENERATE
+    public String generateToken(
+            Long userId,
+            String email,
+            Set<String> roles
+    ) {
         return Jwts.builder()
                 .setSubject(email)
+                .claim("userId", userId)
                 .claim("roles", roles.stream().toList())
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + expiration))
+                .setExpiration(new Date(
+                        System.currentTimeMillis() + expiration))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    // ✅ COMMON PARSER
+    // COMMON PARSER
     private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
@@ -46,6 +56,10 @@ public class JwtUtil {
 
     public String extractEmail(String token) {
         return extractAllClaims(token).getSubject();
+    }
+
+    public Long extractUserId(String token) {
+        return extractAllClaims(token).get("userId", Long.class);
     }
 
     public List<String> extractRoles(String token) {

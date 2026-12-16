@@ -3,12 +3,12 @@ server:
 
 spring:
   application:
-    name: REPORTING-SERVICE   # 🔥 Eureka में यही दिखेगा
+    name: REPORTING-SERVICE
 
   datasource:
     url: jdbc:mysql://localhost:3306/hms_reporting_db
-    username: root
-    password: test
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
@@ -17,13 +17,13 @@ spring:
 
   kafka:
     bootstrap-servers: localhost:9092
+
     consumer:
       group-id: reporting-group
       auto-offset-reset: latest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
-# 🔥 Eureka config (MOST IMPORTANT)
 eureka:
   client:
     service-url:

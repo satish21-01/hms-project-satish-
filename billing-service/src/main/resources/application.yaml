@@ -3,12 +3,12 @@ server:
 
 spring:
   application:
-    name: BILLING-SERVICE   # 🔥 यही Eureka में दिखेगा
+    name: BILLING-SERVICE
 
   datasource:
     url: jdbc:mysql://localhost:3306/hms_billing_db
-    username: root
-    password: test
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
@@ -18,19 +18,18 @@ spring:
   kafka:
     bootstrap-servers: localhost:9092
 
-    # 🔹 CONSUMER (Appointment → Billing)
+    # CONSUMER (Appointment → Billing)
     consumer:
       group-id: billing-group
       auto-offset-reset: latest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
 
-    # 🔹 PRODUCER (Billing → Kafka Payment Event)
+    # PRODUCER (Billing → Kafka Payment Event)
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
-# 🔥 Eureka config (MOST IMPORTANT)
 eureka:
   client:
     service-url:

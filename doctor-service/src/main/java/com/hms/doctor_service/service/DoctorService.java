@@ -6,6 +6,8 @@ import com.hms.doctor_service.entity.Doctor;
 import com.hms.doctor_service.exception.BadRequestException;
 import com.hms.doctor_service.exception.ResourceNotFoundException;
 import com.hms.doctor_service.repository.DoctorRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
@@ -44,11 +46,17 @@ public class DoctorService {
     // ======================
     // GET DOCTOR BY ID
     // ======================
+    @Cacheable(value = "doctor", key = "#id")
     public DoctorResponseDTO getDoctorById(Long id) {
+
+        System.out.println("Fetching doctor from MySQL");
+        System.out.println("========== GET DOCTOR METHOD CALLED ==========");
+
         Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Doctor not found with id: " + id)
                 );
+
         return mapToResponse(doctor);
     }
 
@@ -101,6 +109,7 @@ public class DoctorService {
     // ======================
     // UPDATE DOCTOR (PUT)
     // ======================
+    @CacheEvict(value = "doctor",key ="#id")
     public DoctorResponseDTO updateDoctor(Long id, DoctorRequestDTO dto) {
 
         Doctor doctor = doctorRepository.findById(id)
@@ -124,6 +133,7 @@ public class DoctorService {
     // ======================
     // DELETE DOCTOR
     // ======================
+    @CacheEvict(value ="doctor",key = "#id")
     public void deleteDoctor(Long id) {
         if (!doctorRepository.existsById(id)) {
             throw new ResourceNotFoundException("Doctor not found with id: " + id);

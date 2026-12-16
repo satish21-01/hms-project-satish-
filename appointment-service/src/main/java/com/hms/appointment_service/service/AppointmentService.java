@@ -92,7 +92,7 @@ public class AppointmentService {
 
         if (!existingAppointments.isEmpty()) {
             log.error("❌ Slot already booked for doctorId: {}", appointment.getDoctorId());
-            throw new SlotAlreadyBookedException(
+           throw new SlotAlreadyBookedException(
                     "Doctor already has an appointment in this time slot"
             );
         }
@@ -224,4 +224,7 @@ public class AppointmentService {
         return dto;
     }
     }
+
+
+
 

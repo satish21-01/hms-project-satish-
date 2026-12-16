@@ -1,3 +1,4 @@
+
 server:
   port: 8081
 
@@ -6,14 +7,14 @@ spring:
     name: USER-SERVICE
 
   datasource:
-    url: jdbc:mysql://localhost:3306/hms_user_db
-    username: root
-    password: test
+    url: jdbc:mysql://localhost:3306/hms_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
     hibernate:
-      ddl-auto: update   # dev ke liye (prod me validate/use carefully)
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
@@ -25,8 +26,8 @@ spring:
 
 eureka:
   client:
-    enabled: false   # agar abhi local run kar rahe ho
+    enabled: false
 
 jwt:
-  secret: my-super-secret-key-for-hms-project-123456
+  secret: ${JWT_SECRET}
   expiration: 36000000

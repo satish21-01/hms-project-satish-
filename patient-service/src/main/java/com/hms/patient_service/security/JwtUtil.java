@@ -1,23 +1,26 @@
+
 package com.hms.patient_service.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.List;
 
 @Component
 public class JwtUtil {
 
-    private static final String SECRET =
-            "c2VjdXJlLWhtcy1qd3Qtc2VjcmV0LWtleS0zMjBiaXRzLWxvbmc=";
+    @Value("${jwt.secret}")
+    private String secret;
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(
-                java.util.Base64.getDecoder().decode(SECRET)
+                secret.getBytes(StandardCharsets.UTF_8)
         );
     }
 
@@ -29,7 +32,6 @@ public class JwtUtil {
         return extractAllClaims(token).get("roles", List.class);
     }
 
-    // 🔥 NEW (IMPORTANT)
     public Long extractUserId(String token) {
         return extractAllClaims(token).get("userId", Long.class);
     }
@@ -51,4 +53,3 @@ public class JwtUtil {
                 .getBody();
     }
 }
-

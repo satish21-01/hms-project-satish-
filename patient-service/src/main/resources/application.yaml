@@ -1,3 +1,4 @@
+
 server:
   port: 8084
   error:
@@ -6,12 +7,12 @@ server:
 
 spring:
   application:
-    name: PATIENT-SERVICE   # ✅ uppercase
+    name: PATIENT-SERVICE
 
   datasource:
     url: jdbc:mysql://localhost:3306/hms_patient_db?useSSL=false&serverTimezone=UTC
-    username: root
-    password: test
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -31,6 +32,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: ${JWT_SECRET}
 
 logging:
   level:

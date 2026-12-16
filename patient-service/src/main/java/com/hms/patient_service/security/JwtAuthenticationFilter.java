@@ -37,6 +37,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     && SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 Long userId = jwtUtil.extractUserId(token);
+
+                if (userId == null) {
+                    response.sendError(
+                            HttpServletResponse.SC_UNAUTHORIZED,
+                            "Missing userId in JWT"
+                    );
+                    return;
+                }
                 List<String> roles = jwtUtil.extractRoles(token);
 
                 List<SimpleGrantedAuthority> authorities =

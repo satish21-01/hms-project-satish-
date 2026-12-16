@@ -1,9 +1,26 @@
+server:
+  port: 8083
+
 spring:
+  application:
+    name: APPOINTMENT-SERVICE
+
   datasource:
     url: jdbc:mysql://mysql:3306/hms_db
-    username: root
-    password: root
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
 
 eureka:
   client:
-    enabled: false
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+
+  instance:
+    prefer-ip-address: true

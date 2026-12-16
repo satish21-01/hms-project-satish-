@@ -43,8 +43,7 @@ public class AuthService {
                 .collect(Collectors.toSet());
 
         // 4️⃣ JWT generate
-        String token = jwtUtil.generateToken(user.getEmail(), roles);
-
+        String token = jwtUtil.generateToken(user.getId(), user.getEmail(), roles);
         // 5️⃣ Return DTO
         return new LoginResponse(token, user.getEmail(), roles);
     }
